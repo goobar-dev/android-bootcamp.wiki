@@ -32,7 +32,6 @@
 &nbsp;
 ## ✨ Challenges
 
-&nbsp;
 ### Setup basic note detail UI for `NoteDetailFragment`
     1. Add a `TextView` for displaying the note title
     2. Add a `TextView` for displaying the note category
