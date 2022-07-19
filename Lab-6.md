@@ -92,6 +92,7 @@ By the end of this lab, you should have:
 Create a custom animation resource to further customize your Navigation animations.
 - Look at `@android:anim/slide_out_down` for inspiration.
 
+&nbsp;
 # 🖥 Lab 6 Hints: Building a Navigation Graph
 
 &nbsp;
