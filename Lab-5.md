@@ -31,10 +31,10 @@ In this lab, we will setup a basic navigation infrastructure for a new Study app
     8. Within each click handler, perform a `replace()` `FragmentTransaction` to show the desired `Fragment`
 
 ## ✨ Challenges
-### 1) Logging the Android `Activity` and `Fragment` lifecycles
+### Logging the Android `Activity` and `Fragment` lifecycles
 Using `Logcat`, add log messages to key lifecycle events in an `Activity` and `Fragment` to observe lifecycle changes as you interact with your app.
 
-### 2) Changing Launcher `Activities`
+### Changing Launcher `Activities`
 Temporarily change your app's launcher `Activity` to `TwitterActivity` and observe the impact on your app
 
 &nbsp;
