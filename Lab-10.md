@@ -1,7 +1,8 @@
 # 🖥 Lab 10: MVVM with Android Jetpack
 Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 
-## Objectives
+&nbsp;
+## 📝 Objectives
 
 1. In the `studyguide` package, create a new class `StudyGuideViewModel`
 
@@ -62,15 +63,14 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
     2. Refactor the updating of the title within `init` to `state.update { currentValue -> currentValue.copy(title = "Study Guide Fragment") }`
     3. Update the `Flow` collection within `StudyGuideFragment` to bind the title properly
 
-
-## Challenges
+&nbsp;
+## ✨ Challenges
 
 1. Update `MyNotesFragment` to use a `ViewModel` with a `UiState` that controls the displayed title `TextView`
 2. Update `NoteDetailFragment` to use a `ViewModel` with a `UiState` that controls the displayed title, category, and content
 3. Update `CreateNoteFragment` to use a `ViewModel` with a `UiState` that controls the categories displayed in the `Spinner` dropdown
 
-
-
+&nbsp;
 # 🖥 Lab 10 Hints: MVVM with Android Jetpack
 
 1. [Android Jetpack ViewModel Overview](https://developer.android.com/topic/libraries/architecture/viewmodel)
