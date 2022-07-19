@@ -6,7 +6,7 @@ Welcome to the android-bootcamp wiki!
 * [Lab 4: Building a Counter App](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-4)
 * [Lab 5: Working with Activities and Fragments](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-5)
 * [Lab 6: Building a Navigation Graph](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-6)
-* [Lab 7](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-7)
+* [Lab 7: Building a Complex User Interface](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-7)
 * [Lab 8](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-8)
 * [Lab 9](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-9)
 * [Lab 10](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-10)
