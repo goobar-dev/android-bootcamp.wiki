@@ -1,7 +1,7 @@
 Welcome to the android-bootcamp wiki!
 
 * [Lab 1: Deploying Your First Android App](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-1)
-* [Lab 2](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-2)
+* [Lab 2: Introducing Kotlin for Android](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-2)
 * [Lab 3](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-3)
 * [Lab 4](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-4)
 * [Lab 5](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-5)
