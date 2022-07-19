@@ -1,7 +1,8 @@
 # 🖥 Lab 9: Customizing the Look and Feel of Our Application
 Let’s make our app look a little better by leveraging the Android resource system.
 
-## Objectives
+&nbsp;
+## 📝 Objectives
 1. Define new Color resources to customize your app theme
 
 2. Update the primary, and secondary colors of your app's theme using the newly created Color resources
@@ -28,7 +29,9 @@ Let’s make our app look a little better by leveraging the Android resource sys
     2. `TextAppearance.MaterialComponents.Headline4`
     3. `TextAppearance.MaterialComponents.Body1`
 
-## Challenges
+&nbsp;
+## ✨ Challenges
+
 ### Customize your app icon
 1. Create a custom app icon using the icon creation wizard.
 2. Redploy your app to observe the new icon in your launcher.
@@ -41,8 +44,10 @@ To do this, you'll need to create alternative layout resources for the `land` la
 ### Customize your app's typography
 Customize the typography of your app by setting custom text styles in your theme.
 
+&nbsp;
 # 🖥 Lab 9 Hints: Customizing the Look and Feel of Our Application
 
+&nbsp;
 ## 💡 Helpful Resources
 - [Overview of App Resources](https://developer.android.com/guide/topics/resources/providing-resources)
 - [Configuration-Based Resource Naming](https://developer.android.com/guide/topics/resources/providing-resources#QualifierRules)
@@ -56,6 +61,7 @@ Customize the typography of your app by setting custom text styles in your theme
 - [MaterialComponents Theming Getting Started Guide](https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md)
 - [Material.io Color System Guide](https://material.io/design/color/the-color-system.html#color-theme-creation)
 
+&nbsp;
 ## 💡 What other Themes are available?
 There are a lot of possible Themes to choose to apply to your application.  The two flavors you're mostly likely to run across include:
 1. AppCompat
@@ -65,9 +71,11 @@ When starting a new Android app, it's best these days to use the MaterialCompoen
 
 Check out the `Getting started with Material Components for Android` [README](https://github.com/material-components/material-components-android/blob/master/docs/getting-started.md) for more info.
 
+&nbsp;
 ## 💡 How to pick colors for my app theme?
 Check out the [Material.io Color tool](https://material.io/resources/color/#!/?view.left=0&view.right=0)
 
+&nbsp;
 ## 💡 How are my Theme colors applied to my app?
 The colors applied to our application theme make up the default set of colors that our Views will pull from for their default styling.
 
@@ -80,5 +88,6 @@ A few of the most common colors include
 3. `colorOnPrimary`: _A color that passes accessibility guidelines for text/iconography when drawn on top of the primary color._
 4. `colorSecondary`: _The secondary branding color for the app, usually an accented complement to the primary branding color._
 
+&nbsp;
 ## 💡 How to get the backgroundColor property from the Theme?
 If you want to use the Theme's current `backgroundColor` property for you own `View`, say for example the background of a `Fragment` container, you can reference the property as `android:background="?backgroundColor"`
