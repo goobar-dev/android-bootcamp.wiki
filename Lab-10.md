@@ -73,6 +73,7 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 &nbsp;
 # 🖥 Lab 10 Hints: MVVM with Android Jetpack
 
+## 💡Useful Resources
 1. [Android Jetpack ViewModel Overview](https://developer.android.com/topic/libraries/architecture/viewmodel)
 2. [Using ViewModel to shared data between Fragments](https://developer.android.com/topic/libraries/architecture/viewmodel)
 3. [Using StateFlow in Android development](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#stateflow)
