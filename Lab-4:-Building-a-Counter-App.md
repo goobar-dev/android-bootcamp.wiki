@@ -1,4 +1,4 @@
-# 🖥 Lab 4: Building a Game Counter App
+# 🖥 Lab 4: Building a Counter App
 
 We're going to build a simple app to count "life points" for a game.
 
