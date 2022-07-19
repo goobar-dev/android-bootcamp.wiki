@@ -5,7 +5,7 @@ By the end of this lab, you should have:
 - a bottom navigation view that includes 2 tabs for "my notes" and "study guide"
 - buttons that allow you to view "create note" and "note details" from the "my notes" screen
 
-## Objectives
+## 📝 Objectives
 1. Create a new Navigation resource file named `main_navigation.xml`
     1. Right-click on the `res` directory
     2. Select `New` -> `Android Resource File`
@@ -79,7 +79,8 @@ By the end of this lab, you should have:
 
 19. For both navigation `Action`s in `main_navigation.xml`, add an enter animation using `app:enterAnim="@android:anim/slide_in_left"`
 
-## Challenges
+&nbsp;
+## ✨ Challenges
 
 ### Improve the UI polish
 1. Give user-friendly names to each navigation destination to improve the look of the `Toolbar` title.
@@ -92,11 +93,13 @@ Create a custom animation resource to further customize your Navigation animatio
 
 # 🖥 Lab 6 Hints: Building a Navigation Graph
 
+&nbsp;
 ## 💡 Helpful Resources
 - [Getting Started with Navigation Component](https://developer.android.com/guide/navigation/navigation-getting-started)
 - [Updating Bottom Navigation with Navigation Component](https://developer.android.com/guide/navigation/navigation-ui?hl=tr#bottom_navigation)
 - [Animating Between Destinations](https://developer.android.com/guide/navigation/navigation-animate-transitions)
 
+&nbsp;
 ## 💡 Which dependencies do I need to add?
 While the documentation lists quite a few related dependencies, for this Lab you should only need these two dependencies for the Navigation Component
 ```groovy
@@ -106,6 +109,7 @@ dependencies {
 }
 ```
 
+&nbsp;
 ## 💡 How to build my Navigation graph?
 A Navigation graph can edited in 2 ways
 1. Using the interactive UI designer
@@ -113,16 +117,19 @@ A Navigation graph can edited in 2 ways
 
 Anything you change in the UI designer will be reflected in the XML.
 
+&nbsp;
 ## 💡 How to add a destination to my Navigation graph?
 You can do this 2 ways
 1. Open the UI designer, and click the `Add Destination` button in the toolbar. Look for the green + icon.
 2. In the XML, add a `<Fragment>` tag and specify the `android:id` and `android:name` attributes
 
+&nbsp;
 ## 💡 How to add a Navigation Action from one destination to another?
 This can be done 2 ways
 1. In the UI designer, drag from one Destination to the other.  This should create a line connecting the two Destinations.  This line represents the Action and can be selected/configured.
 2. In the XML, find the `<Fragment>` tag for the destination you're starting from.  Within that tag, add a `<action>` specifying the `android:id` and `app:destination` attributes
 
+&nbsp;
 ## 💡 How to parse an argument from NavController.addOnDestinationChangedListener() ?
 Do you need to check whether a Navigation destination includes a specific argument when navigated to?
 
