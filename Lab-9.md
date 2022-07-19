@@ -4,6 +4,7 @@ Let’s make our app look a little better by leveraging the Android resource sys
 &nbsp;
 ## 📝 Objectives
 1. Define new Color resources to customize your app theme
+    1. The actual color values don't matter much
 
 2. Update the primary, and secondary colors of your app's theme using the newly created Color resources
     1. Deploy your app to observe the updated theme
@@ -22,7 +23,7 @@ Let’s make our app look a little better by leveraging the Android resource sys
 10. Import a custom png icon for the Twitter menu item in your `Toolbar`
     1. Can find icons here https://www.flaticon.com/
 
-11. Replace all menu item strings with String resource values
+11. Replace all menu item strings with string resource values
 
 12. Apply the following text Styles to the `TextViews` in `NoteDetailFragment`
     1. `TextAppearance.MaterialComponents.Headline3`
