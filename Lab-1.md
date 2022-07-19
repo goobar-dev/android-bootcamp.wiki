@@ -1,20 +1,29 @@
 # 🖥 Lab 1: Deploying Your First Android App
 
+&nbsp;
 ## 📝 Objectives
 1. Install the latest stable version of Android Studio
+
 2. Install the Android 12.0 (S) SDK
+
 3. Set a `ANDROID_HOME` environment variable to point to your Android SDK installation
     1. Add this to any shell startup script you use to ensure it's always set
+
 4. Install Android Emulator Tooling
    1. Install Intel x86 Emulator Accelerator (HAXM installer) if using Intel cpu
+
 5. Create a new Android Studio project
     1. Select the `Empty Activity` template
     2. Name your application `Game Counter`
     3. Set `Minimum SDK` to `API 23: Android 6.0 (Marshmallow)`
+
 6. Create a new Android Emulator
+
 7. Deploy your project to the emulator using Android Studio
+
 8. Deploy your project to the emulator from the terminal using the Gradle Wrapper
 
+&nbsp;
 ## ✨ Challenges
 
 ### Create an emulator for testing other form factors
