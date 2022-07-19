@@ -37,7 +37,6 @@
     2. Add a `TextView` for displaying the note category
     3. Add a `TextView` for displaying the note content
     
-&nbsp;
 ### TextInput Styling
 Update your `TextInputLayout`s to use the `Outlined` theme so they look a nicer.
 
