@@ -1,7 +1,8 @@
 # 🖥 Lab 11: Displaying List Data with RecyclerView
 Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
 
-## Objectives
+&nbsp;
+## 📝 Objectives
 
 1. Remove `textView` and `noteDetailButton` from `fragment_my_notes.xml`
 
@@ -19,25 +20,40 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
 5. Within `MyNotesListAdapter.kt`, create a `NoteViewholder` class that binds view references from `item_note.xml` and bind `Note`s into the view
     1. `NoteViewHolder` should extend `RecyclerView.ViewHolder`
     2. Pass an instance of `ItemNoteBinding` as a constructor property to `NoteViewHolder` and pass `binding.root` to the `RecyclerView.ViewHolder` constructor
-    3. Create a `bindNote(note: Note)` method that takes a note, and sets that data into the `View` references
+    3. Create a `bindNote(note: Note)` method that takes a note
+    4. Within `bindNote(note: Note)`, update the fields from the binding class using the passed `Note`
 
-6. Create an oject class `NoteDiffUtil` that extends `DiffUtil.ItemCallback<Note>`
-    1. Override both `areItemsTheSame()` and `areContentsTheSame()` to perform equality comparison of two `Note`s
+6. Create an object class `NoteDiffUtil` that extends `DiffUtil.ItemCallback<Note>`
+    1. Override both `areItemsTheSame()` and `areContentsTheSame()` to perform equality comparison of two `Note`s (see hints)
+    2. When we create an instance of our `RecyclerView.Adapter` class, we will pass this callback to it
+    3. The `DiffUtil.ItemCallback` makes our `RecyclerView` update more efficient by calculating which `Views` need updated
 
 7. Create a `MyNotesListAdapter` class to convert a `List<Note>` into views for the `RecyclerView`
+    1. `MyNotesListAdapter` should extend `ListAdapter<Note, NoteViewHolder>`
+    2. Pass `NoteDiffUtil` to the `ListAdapter` constructor so we get the efficient diffing we are after
+    3. Override `onCreateViewHolder()` which should inflate `ItemNoteBinding` and create an instance of `NoteViewHolder`
+    4. Override `onBindViewHolder()` to bind the new note data to an instance of `NoteViewHolder`
+        1. Get the `Note` for the current position by calling `getItem(position)`
+        2. Bind the data by passing the `Note` to our `holder.bindNote(note)` method
 
 8. Within `MyNotesFragment`, set a `LinearLayoutManager` to your `RecyclerView`
+    1. ex `binding.notesList.layoutManager = LinearLayoutManager(requireContext())`
+    2. Without a `LayoutManager` being set, a `RecyclerView` will throw an exception when it tries to draw its content
+    3. A `LayoutManager` is in charge of determining how child views should be laid out within the `RecyclerView`.
+    4. `LinearLayoutManager` will draw elements in a vertically scrolling list
 
 9. Within `MyNotesFragment`, create an instance of `MyNotesListAdapter` and store it as a class property named `notesAdapter`
+    1. ex `private val notesAdapter = MyNotesListAdapter()`
 
 10. Refactor `MyNotesViewModel.UiState.notes` to be a `List<Note>` rather than `List<String>`
 
 11. Call `notesAdapter.submitList(uiState.notes)` within the collection of `MyNotesViewModel.state`
+    1. This will update our `RecyclerView.Adapter`, and by extension our `RecyclerView`, anytime our state changes
 
 12. Add an `init{}` block within `MyNotesViewModel` and update the `UiState` to include the data from `SAMPLE_NOTES`
-    1. `state.update { currentState -> currentState.copy(notes = SAMPLE_NOTES) }`
+    1. ex `state.update { currentState -> currentState.copy(notes = SAMPLE_NOTES) }`
 
-13. Redploy your app and observe the list of `Note`s
+13. Re-deploy your app and observe the list of `Note`s
 
 10. Respond to list item selections by showing `NoteDetailFragment`
     1. Pass a function to your `MyNotesListAdapter` to respond to list item clicks.  The function should take a `Note` as a parameter and return `Unit`
@@ -47,8 +63,9 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
 11. Pass the selected `Note` to `NoteDetailFragment` when item is selected
     1. Add `id 'kotlin-parcelize'` to the `plugins{}` block of `app/build.gradle`
     2. Update `Note` to implement `Parcelable` and add `@Parcelize` annotation to the class
+    3. `Parcelable` is an Android-specific version of `Serializable` designed to be more efficient.  Making our `Note` `Parcelable` allows us to pass it in a `Bundle` and forward it as an `Argument` to a navigation destination.
     4. Open `main_navigation.xml` and add an argument to `NoteDetailsFragment` named `selectedNote` of type `Note`
-    5. Rebuld the project to generate a navigation action class
+    5. Rebuild the project to generate a navigation action class
     6. Within the click handler passed to `MyNotesAdapter` navigate to `NoteDetailsFragment` using `findNavController().navigate(MyNotesFragmentDirections.actionMyNotesFragmentToNoteDetailsFragment(note))`
 
 12. Display the displayed `Note` data in `NoteDetailsFragment`
@@ -59,9 +76,10 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
     5. Within `NoteDetailsFragment` update the call to `by viewModels()` by passing `factoryProducer = { NoteDetailsViewModelFactory(args.selectedNote) }`.  This will pass the selected `Note` to our view model when it's accessed for the first time.
     6. In `NoteDetailsViewModel` update the `state` to pull its data from the passed `Note`
 
-
+&nbsp;
 # 🖥 Lab 11 Hints: Displaying List Data with RecyclerView
 
+&nbsp;
 ## 💡 Helpful Resources
 - [Create dynamic lists with RecyclerView](https://developer.android.com/guide/topics/ui/layout/recyclerview)
 - [Efficient RecyclerView Updates with ListAdapter](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter)
@@ -71,9 +89,47 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
 - [Simplify Parcelable implementation with @Parcelize Plugin](https://developer.android.com/kotlin/parcelize)
 - [Type-safe arguments with Android Navigation component](https://developer.android.com/guide/navigation/navigation-pass-data#groovy)
 
+&nbsp;
+## 💡 How to create an instance of DiffUtil.ItemCallback<Note>?
+```kotlin
+object NoteDiffUtil : DiffUtil.ItemCallback<Note>() {
+  override fun areItemsTheSame(oldItem: Note, newItem: Note): Boolean {
+    return oldItem == newItem
+  }
+
+  override fun areContentsTheSame(oldItem: Note, newItem: Note): Boolean {
+    return oldItem == newItem
+  }
+}
+```
+
+&nbsp;
+## 💡 How to create a RecyclerView.Adapter?
+```kotlin
+class MyNotesListAdapter(private val noteClickHandler: (Note) -> Unit) : ListAdapter<Note, NoteViewHolder>(NoteDiffUtil) {
+
+  // creates a binding class that caches references to our views
+  // this caching makes list scrolling more efficient by avoiding view lookups as elements enter and leave the screen
+  override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
+    val binding = ItemNoteBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+    return NoteViewHolder(binding)
+  }
+
+  // rebinding our data allows us to update the content of an existing ViewHolder/View
+  // this makes scrolling more efficient by avoiding re-inflation of views
+  override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
+    val note = getItem(position) // getItem() pulls data from the internal collection maintained by `ListAdapter`
+    holder.bindNode(note)
+    holder.itemView.setOnClickListener { noteClickHandler(note) }
+  }
+}
+```
+
+&nbsp;
 ## 💡 How to add a simple ripple animation when I select my list item?
 Try adding `android:foreground="?attr/selectableItemBackground"` to the root view of your list item layout
 
+&nbsp;
 ## 💡 How to show my list of data in a grid rather that list?
 `RecyclerView` supports drawing different configurations by using `LayoutManagers`.
 
