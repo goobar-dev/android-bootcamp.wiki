@@ -10,7 +10,7 @@ Welcome to the android-bootcamp wiki!
 * [Lab 8: Validating Inputs and Restoring State](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-8)
 * [Lab 9: Customizing the Look and Feel of Our Application](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-9)
 * [Lab 10: MVVM with Android Jetpack](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-10)
-* [Lab 11](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-11)
+* [Lab 11: Displaying List Data with RecyclerView](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-11)
 * [Lab 12](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-12)
 * [Lab 13](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-13)
 * [Lab 14](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-14)
