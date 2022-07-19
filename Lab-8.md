@@ -24,8 +24,6 @@ Let's add state restoration and input validation to our app.
 # 🖥 Lab 8 Hints: Validating Inputs and Restoring State
 
 ## 💡 Helpful Resources
-- [Toasts Overview](https://developer.android.com/guide/topics/ui/notifiers/toasts)
-- [Using Snackbars](https://developer.android.com/training/snackbar/showing#display)
 - [An Overview of UI State Restoration](https://developer.android.com/topic/libraries/architecture/saving-states)
 - [Options for Preserving State](https://developer.android.com/topic/libraries/architecture/saving-states#options)
 - [TextInputLayout Docs](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)
