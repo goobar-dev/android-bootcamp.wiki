@@ -13,12 +13,14 @@ Let's add state restoration and input validation to our app.
 
 5. Add a click listener to the save button that shows a `Snackbar`.  When the `Snackbar` is dismissed, we should pop the current fragment off the stack
 
+6. Deploy your app, and enter some text in an `EditText`.  Rotate your device.  What happens?  Did you lose entered state?  Try it again, but this time, use an `EditText` / `TextInputLayout` that does not included an `android:id` attribute.  Does this change the state restoration behavior?
+
 &nbsp;
 ## ✨ Challenges
 ### Exploring state resortation
 1. Within `CreateNoteFragment`, save a value to the `Bundle` in `onSaveInstanceState()`.  
 2. In `onViewCreated()`, check if that value is available in the `Bundle` and show it as a `Toast`.  
-3. Use the techniques we discussed to explore which situations trigger state restoration.
+3. Use the techniques we discussed (breakpoints, logging) to explore which situations trigger state restoration.
 
 &nbsp;
 # 🖥 Lab 8 Hints: Validating Inputs and Restoring State
@@ -27,6 +29,17 @@ Let's add state restoration and input validation to our app.
 - [An Overview of UI State Restoration](https://developer.android.com/topic/libraries/architecture/saving-states)
 - [Options for Preserving State](https://developer.android.com/topic/libraries/architecture/saving-states#options)
 - [TextInputLayout Docs](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)
+
+&nbsp;
+## 💡 How to create a TextChangeListener?
+`TextChangeListener` is an interface, so we are free to implement that interface however we wish.  Often, the easiest way is to create an unnamed, inline class as an object expression.
+```kotlin
+yourEditText.addTextChangedListener(object : TextWatcherAdapter() {
+  override fun afterTextChanged(s: Editable) {
+    // respond to text changes here
+  }
+)
+```
 
 &nbsp;
 ## 💡 How to show an error with TextInputLayout?
