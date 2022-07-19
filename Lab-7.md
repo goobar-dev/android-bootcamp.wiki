@@ -1,6 +1,6 @@
 # 🖥 Lab 7: Building a Complex User Interface
 
-## Objectives
+## 📝 Objectives
 1. Update styling of `Toolbar`
     1. In `activity_main.xml` change `androidx.appcompat.widget.Toolbar` to `com.google.android.material.appbar.MaterialToolbar`
     2. Set `style="@style/Widget.MaterialComponents.Toolbar.Primary"`
@@ -29,18 +29,23 @@
     6. Create a class `CategorySpinnerAdapter` that extends `ArrayAdapter` and populates the adapter with a `List<String>`
     7. Create a list of Strings you want to represent your note cateogries, and populate the spinner using an instance of `CategorySpinnerAdapter`
 
-## Challenges
+&nbsp;
+## ✨ Challenges
 
+&nbsp;
 ### Setup basic note detail UI for `NoteDetailFragment`
     1. Add a `TextView` for displaying the note title
     2. Add a `TextView` for displaying the note category
     3. Add a `TextView` for displaying the note content
     
+&nbsp;
 ### TextInput Styling
 Update your `TextInputLayout`s to use the `Outlined` theme so they look a nicer.
 
-# 🖥 Lab 7: Building a Complex User Interface
+&nbsp;
+# 🖥 Lab 7 Hints: Building a Complex User Interface
 
+&nbsp;
 ## 💡 Helpful Resources
 - [BottomNavigationView Documentation](https://developer.android.com/reference/com/google/android/material/bottomnavigation/BottomNavigationView)
 - [Set Up the App Bar Documentation](https://developer.android.com/training/appbar/setting-up)
@@ -49,6 +54,7 @@ Update your `TextInputLayout`s to use the `Outlined` theme so they look a nicer.
 - [TextInputLayout Documentation](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)
 - [MaterialDesign Text Fields Guidance](https://material.io/components/text-fields/android)
 
+&nbsp;
 ## 💡 Setting Toolbar title
 The title of a `Toolbar` can be set programmatically or in xml.
 
@@ -60,6 +66,7 @@ The title of a `Toolbar` can be set programmatically or in xml.
 binding.toolbar.title = "Your Title"
 ```
 
+&nbsp;
 ## 💡 View is not constrained properly
 Do you have a view that doesn't seem to respect the constraints you've applied to it?
 
@@ -67,25 +74,7 @@ Is your view filling the screen in some axis instead of restricting itself to so
 
 This can happen if you've applied constraints, but told the view to `match_parent` along some axis. Double check that your height/width is using `0dp` size along whichever axis it should be constrained.
 
-## 💡 Z-ordering
-Views in a layout have an implicit z-ordering.  Items defined _after_ other items will draw on top of preceding items.
-However, the z-ordering also takes into account any elevation applied to an element.
-
-Take the following scenario for example:
-```
-<ViewGroup>
-  <Material.Button>
-  <FrameLayout>
-</ViewGroup>
-```
-
-Which element will be drawn on top of the other?
-We might thing that the FrameLayout will be on top because it's defined second.
-
-However, because the Button View defined in the Material design component library have an elevation applied to them, they actually get drawn over the FrameLayout.
-
-This may not be what you want/expect.  To fix this, you could show/hide the Buttons as needed, or you could apply a greater elevation to the FrameLayout so its content draws above the Button.
-
+&nbsp;
 ## 💡 Theming TextInputLayout
 `TextInputLayout` comes in 2 styles:
 1. `Filled`
