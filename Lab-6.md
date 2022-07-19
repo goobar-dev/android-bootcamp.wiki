@@ -97,8 +97,11 @@ Create a custom animation resource to further customize your Navigation animatio
 &nbsp;
 ## 💡 Helpful Resources
 - [Getting Started with Navigation Component](https://developer.android.com/guide/navigation/navigation-getting-started)
+- [Navigating between destinations](https://developer.android.com/guide/navigation/navigation-navigate)
 - [Updating Bottom Navigation with Navigation Component](https://developer.android.com/guide/navigation/navigation-ui?hl=tr#bottom_navigation)
 - [Animating Between Destinations](https://developer.android.com/guide/navigation/navigation-animate-transitions)
+- [Material Design: Bottom Navigation](https://material.io/components/bottom-navigation)
+- [Material Design: Top App Bar](https://material.io/components/app-bars-top)
 
 &nbsp;
 ## 💡 Which dependencies do I need to add?
@@ -117,6 +120,7 @@ A Navigation graph can edited in 2 ways
 2. From XML
 
 Anything you change in the UI designer will be reflected in the XML.
+Review [this guide](https://developer.android.com/guide/navigation/navigation-create-destinations) for a detailed summary of the different methods of adding/updating destinations in a nav graph.
 
 &nbsp;
 ## 💡 How to add a destination to my Navigation graph?
