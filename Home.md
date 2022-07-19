@@ -17,7 +17,7 @@ Welcome to the android-bootcamp wiki!
 * [Lab 15: Implementing a Service for Background Upload](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-15)
 * [Lab 16: Using WorkManager for Background Tasks](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-16)
 * [Lab 17: Using Explicit and Implicit Intents](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-17)
-* [Lab 18](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-18)
+* [Lab 18: Integrating a Web App into Your Application](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-18)
 * [Lab 19](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-19)
 * [Lab 20](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-20)
 * [Lab 21](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-21)
