@@ -5,6 +5,7 @@ By the end of this lab, you should have:
 - a bottom navigation view that includes 2 tabs for "my notes" and "study guide"
 - buttons that allow you to view "create note" and "note details" from the "my notes" screen
 
+&nbsp;
 ## 📝 Objectives
 1. Create a new Navigation resource file named `main_navigation.xml`
     1. Right-click on the `res` directory
