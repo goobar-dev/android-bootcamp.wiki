@@ -8,7 +8,7 @@ Welcome to the android-bootcamp wiki!
 * [Lab 6: Building a Navigation Graph](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-6)
 * [Lab 7: Building a Complex User Interface](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-7)
 * [Lab 8: Validating Inputs and Restoring State](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-8)
-* [Lab 9](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-9)
+* [Lab 9: Customizing the Look and Feel of Our Application](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-9)
 * [Lab 10](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-10)
 * [Lab 11](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-11)
 * [Lab 12](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-12)
