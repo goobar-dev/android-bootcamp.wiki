@@ -9,16 +9,25 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
     1. The `ViewModel` class will help us retain state across orientation changes and act as a layer of separation between our UI and Data application layers
 
 3. Create a property named `title` of type `MutableStateFlow<String>` and initialize it with a value of `"Study Guide"`
+    1. `val state: MutableStateFlow<String> = MutableStateFlow("Study Guide")`
+    2. This property exposes an observable stream of data that we will then use to update our UI anytime the value changes
+    3. This moves us further in the direction of an MVVM UI architecture
 
 4. Within `StudyGuideFragment` create a property `viewModel` and initialize it using `val viewModel: StudyGuideViewModel by viewModels()`
-    1. This delegate will ensure we get the same `Fragment` instance back across `Fragment` recreation
+    1. The call to `by viewModels()` is a delegate function coming from Android Jetpack
+    2. This delegate will ensure we get the same `Fragment` instance back across `Fragment` recreation
+    3. This is important for retaining state across configuration change
 
-5. Open `fragment_study_guide.xml` and provide an id named `titleTextView` for the `TextView` so we can udpate its value from `StudyGuideFragment`
+5. Open `fragment_study_guide.xml` and provide an id named `titleTextView` for the `TextView` so we can update its value from `StudyGuideFragment`
 
 6. Override `onViewCreated()` within `StudyGuideFragment`
+    1. `onViewCreated()` will be called after `onCreateView()`
+    2. This can be a good place to do things like setup state collection of a `ViewModel`
 
-7. Within `onViewCreated()`, lanuch a new coroutine using `lifecycleScope.launch{}`.
+7. Within `onViewCreated()`, launch a new coroutine using `lifecycleScope.launch{}`.
     1. This will provide us with a coroutine which can be used to asynchronously collect changes in our `title` `StateFlow`
+    2. Coroutines can be thought of as "lightweight threads".  They are Kotlin's primary primitive for performing non-blocking operations.
+    2. By launching our coroutine within `lifecycleScope`, it will ensure that our state collection is only active for as long as the `Fragment`
 
 8. Inside the `launch{}` call, call `repeateOnLifecycle(Lifecycle.State.STARTED) {}`
     1. Within this call, we can setup the collection of our UI state, to ensure we only respond to UI changes while the `Fragment` is active on screen
@@ -33,7 +42,7 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 
 13. After the `delay()` call, update the value of the `title` `StateFlow` to `Study Guide Fragment` using `title.update{ "Study Guide Fragment" }`
 
-14. Redploy the app and notice how the title `TextView`'s value changes automatically after the 3 second delay
+14. Re-deploy the app and notice how the title `TextView`'s value changes automatically after the 3 second delay
 
 15. Create a new `data` package in your root project directory
 
@@ -46,10 +55,10 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 
 18. In `StudyGuideViewModel`, create a data class `UiState` with the following properties
     1. `title: String`
-    2. `ntoes: List<Note>`
+    2. `notes: List<Note>`
 
 19. Remove the two existing `StateFlow` properties, and replace them with a single property of type `MutableStateFlow<UiState>`
-    1. Update the initial value to provide the inital title and an empty set of `Note`s
+    1. Update the initial value to provide the initial title and an empty set of `Note`s
     2. Refactor the updating of the title within `init` to `state.update { currentValue -> currentValue.copy(title = "Study Guide Fragment") }`
     3. Update the `Flow` collection within `StudyGuideFragment` to bind the title properly
 
@@ -65,6 +74,6 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 # 🖥 Lab 10 Hints: MVVM with Android Jetpack
 
 1. [Android Jetpack ViewModel Overview](https://developer.android.com/topic/libraries/architecture/viewmodel)
-2. [Using ViewModel to shared data betwween Fragments](https://developer.android.com/topic/libraries/architecture/viewmodel)
+2. [Using ViewModel to shared data between Fragments](https://developer.android.com/topic/libraries/architecture/viewmodel)
 3. [Using StateFlow in Android development](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#stateflow)
 4. [StateFlow and SharedFlow](https://blog.jetbrains.com/kotlin/2020/10/kotlinx-coroutines-1-4-0-introducing-stateflow-and-sharedflow/)
