@@ -9,7 +9,9 @@
     1. Create a new `Menu` resource named `main_toolbar.xml`
     2. Add a menu item with `id="@+id/shareOnTwitter` and `title="Share on Twitter`
     3. Within `activity_main.xml` add `app:menu="@menu/main_toolbar"` to your `MaterialToolbar`
-    4. In `MainActivity`, implement `Toolbar.setOnMenuItemClickListener()` to respond to clicking the menu item by showing `TwitterActivity`
+    4. Remove the call to `setSupportActionBar()` from `MainActivity`.  We can remove this now that we are taking full control over our `Toolbar`.
+        1. If we don't remove this line, the `Activity` will clear the menu we have inflated.
+    5. In `MainActivity`, implement `Toolbar.setOnMenuItemClickListener()` to respond to clicking the menu item by showing `TwitterActivity`
 
 3. Prepare `MyNotesFragment` for future interactions
     1. Change the `createNoteButton` to be a `FloatingActionButton`
@@ -27,7 +29,10 @@
     4. Add a `FloatingActionButton` for saving a note
     5. Convert `CreateNoteFragment` to use ViewBinding and create a class property storing a reference to the binding object
     6. Create a class `CategorySpinnerAdapter` that extends `ArrayAdapter` and populates the adapter with a `List<String>`
-    7. Create a list of Strings you want to represent your note categories, and populate the spinner using an instance of `CategorySpinnerAdapter`
+    7. Create a list of Strings you want to represent your note categories, 
+    8. Populate the spinner by creating an instance of `CategorySpinnerAdapter` and assigning it to `binding.categorySpinner.adpater`
+        1. Instantiating your spinner should look something like this `CategorySpinnerAdapter(requireContext(), CATEGORIES)`
+        2. The call to `requireContext()` will get a non-null reference to the parent `Context` for the `Fragment`.  Any `Context` will work here.  We use `requireContext()` specifically because it returns a non-null value, or it will throw an exception.  You could replace `requireContext()` with `requireActivity()` because `Activity` is a valid `Context`.
 
 &nbsp;
 ## ✨ Challenges
@@ -51,6 +56,12 @@ Update your `TextInputLayout`s to use the `Outlined` theme so they look a nicer.
 - [Populating a Dropdown Spinner](https://developer.android.com/guide/topics/ui/controls/spinner)
 - [TextInputLayout Documentation](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)
 - [MaterialDesign Text Fields Guidance](https://material.io/components/text-fields/android)
+
+&nbsp;
+## 💡 Why is my Toolbar not showing the menu?
+There are a few things you can check:
+- Did you add `app:menu="@menu/main_toolbar"` to your `Toolbar` declaration in `activity_main.xml`?
+- Did you remove the call to `setSupportActionBar()` from `MainActivity`?
 
 &nbsp;
 ## 💡 How to create the Spinner adapter?
