@@ -23,7 +23,7 @@ By the end of this lab, you should have:
 4. Connect the nav graph to our `FragmentContainerView`
    1. Add `app:navGraph="@navigation/main_navigation"` to the `FragmentContainerView` in `activity_main.xml`
 
-5. Remove the manual `FragmentTransaction` code from `MyNotesFragment`
+5. Remove the manual `FragmentTransaction` code from `MainActivity`
    1. We will be replacing these later in the Lab
    2. Your click handlers can just be left empty for now
 
