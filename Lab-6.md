@@ -1,49 +1,68 @@
 # 🖥 Lab 6: Building a Navigation Graph
 We will build out the navigation infrastructure for our application using the Navigation component from Android Jetpack.
+By the end of this lab, you should have:
+- a navigation graph the describes the navigation flow of your application
+- a bottom navigation view that includes 2 tabs for "my notes" and "study guide"
+- buttons that allow you to view "create note" and "note details" from the "my notes" screen
 
 ## Objectives
 1. Create a new Navigation resource file named `main_navigation.xml`
+    1. Right-click on the `res` directory
+    2. Select `New` -> `Android Resource File`
+    3. Select `navigation` as the resource type 
 
 2. Add `MyNotesFragment` and `StudyGuideFragment` as destinations in the navigation graph
+    1. This can be done using the "design editor" or directly in the xml
+    2. To add from the designer, click the button with the green `+`, and select the desired `Fragment`
 
 3. In `activity_main.xml`, replace the existing `Fragment` container `FrameLayout` with a `FragmentContainerView`
    1. Add the following attribute `android:name="androidx.navigation.fragment.NavHostFragment"`
+   2. Remove the elevation attribute
 
-4. Set `main_navigation.xml` as the `navGraph` for the `FragmentContainerView`
+4. Connect the nav graph to our `FragmentContainerView`
+   1. Add `app:navGraph="@navigation/main_navigation"` to the `FragmentContainerView` in `activity_main.xml`
 
 5. Remove the manual `FragmentTransaction` code from `MyNotesFragment`
    1. We will be replacing these later in the Lab
+   2. Your click handlers can just be left empty for now
 
 6. Within `MainActivity` get a reference to the `NavController` from the `NavHostFragment`
    1. Use `binding.fragmentContainer.getFragment<NavHostFragment>().navController`
+   2. Store this reference in a variable named `navController`
 
 7. Create a menu resource named `navigation_items.xml`
-   1. Add 2 menu items whose ids match the ids of the navigation destinations within `main_navigation.xml`
-   2. Give each menu item a human-readable label
+   1. Right-click on the `res` directory and select `New` -> `Android Resource File`
+   2. Select `menu` as the resource type
+   3. Add 2 menu items whose ids match the ids of the navigation destinations within `main_navigation.xml`
+   4. Give each menu item a human-readable label
 
 8. Add a `BottomNavigationView` to `activity_main.xml`
-   1. remove existing buttons and code referencing them
-   2. add the bottom nav view and constrain it to bottom of parent
+   1. remove existing buttons and any code referencing them
+   2. add the `BottomNavigationView` to `activity_main.xml` and constrain it to bottom of parent
    3. adjust the fragment container to be constrained to the top of the bottom navigation view
    4. define the items in our bottom nav view by setting the menu attribute to our `navigation_items.xml` menu - `app:menu="@menu/navigation_items"`
 
-9. Call `BottomNavigationView.setupWithNavController()` to connect your `BottomNavigationView` with the `NavController`
-   1. Your `BottomNavigationView` should now change fragments when you select a tab
+9. Connect our `BottomNavigationView` to our `NavController`
+   1. Within `MainActivity`, call `BottomNavigationView.setupWithNavController(navController)` to connect your `BottomNavigationView` with the `NavController`
+   2. Your `BottomNavigationView` should now change fragments when you select a tab
 
 10. Add `NoteDetailFragment` and `CreateNoteFragment` as destinations within `main_navigation.xml`
 
 11. Add `Action`s connecting `MyNotesFragment` to both `NoteDetailFragment` and `CreateNoteFragment`
+   1. Can add an `Action` by dragging from one destination in the designer to another
+   2. Can add an `Action` by editing the xml directly
 
 12. Add a "show details" Button and a "create note" button to `MyNotesFragment`
 
 13. Update click handlers in `MyNoteFragment` to navigate to the desired fragments using the generated `Action` ids associated with the `Actions` defined in `main_navigation.xml`
-   1. Your app should now navigate to all the fragments as before
-   2. Notice however that clicking the Back button closes the app instead of popping the last `Fragment`
+   1. ex: `findNavController().navigate(R.id.action_myNotesFragment_to_createNoteFragment)`
+   2. Your app should now navigate to all the fragments as before
+   3. Notice however that clicking the Back button closes the app instead of popping the last `Fragment`
 
 14. Connect `Toolbar` to `NavController`
    1. Change app theme to implement `DayNight.NoActionBar`
    2. Add `androidx.appcompat.widget.Toolbar` to the top of your `activity_main.xml` layout
-   3. Update the contrainst for you `FragmentContainerView` so it sits below the `Toolbar` and above the `BottomNavigationView`
+   3. Update the constraints for your `FragmentContainerView` so it sits below the `Toolbar` and above the `BottomNavigationView`
    4. From `MainActivity` call `setSupprtActionBar()` and pass in a reference to your `Toolbar`
    5. Create an instance of `AppBarConfiguration` and pass in `setOf(id.myNotesFragment, id.studyGuideFragment)`
    6. Call `Toolbar.setupWithNavController()` and pass in the reference to the `NavController` and `AppBarConfiguration`.  This will prevent the back icon showing in the `Toolbar` when we visit either of our bottom navigation destinations. 
