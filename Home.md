@@ -13,7 +13,7 @@ Welcome to the android-bootcamp wiki!
 * [Lab 11: Displaying List Data with RecyclerView](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-11)
 * [Lab 12: Fetch data from a network](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-12)
 * [Lab 13: Saving User Data Using DataStore](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-13)
-* [Lab 14](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-14)
+* [Lab 14: Building a CRUD Working Using Room](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-14)
 * [Lab 15](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-15)
 * [Lab 16](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-16)
 * [Lab 17](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-17)
