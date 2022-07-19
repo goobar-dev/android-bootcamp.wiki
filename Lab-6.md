@@ -91,6 +91,7 @@ By the end of this lab, you should have:
 ### Animate your screen transitions
 Create a custom animation resource to further customize your Navigation animations.
 - Look at `@android:anim/slide_out_down` for inspiration.
+- Review the `Animation` properties of any selected navigation `Action` to see which types of `Fragment` transitions can be animated for an `Action`
 
 &nbsp;
 # 🖥 Lab 6 Hints: Building a Navigation Graph
