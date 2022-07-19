@@ -21,4 +21,4 @@ Welcome to the android-bootcamp wiki!
 * [Lab 19: Create a new Jetpack Compose app](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-19)
 * [Lab 20: UI Architecture with Jetpack Compose](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-20)
 * [Lab 21: Working with Permissions](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-21)
-* [Lab 22](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-22)
+* [Lab 22: Building an Android Test Suite](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-22)
