@@ -22,12 +22,12 @@
 
 5. Setup basic note creation UI for `CreateNoteFragment`
     1. Add a `TextInputLayout` for collecting a note title from the user
-    2. Add a `Spinner` for selecting note category and pre-populate it with you desired note categories
-    3. Add a `TextInputLayout` for collecting the note content from th user
+    2. Add a `Spinner` for selecting note category
+    3. Add a `TextInputLayout` for collecting the note content from the user
     4. Add a `FloatingActionButton` for saving a note
     5. Convert `CreateNoteFragment` to use ViewBinding and create a class property storing a reference to the binding object
     6. Create a class `CategorySpinnerAdapter` that extends `ArrayAdapter` and populates the adapter with a `List<String>`
-    7. Create a list of Strings you want to represent your note cateogries, and populate the spinner using an instance of `CategorySpinnerAdapter`
+    7. Create a list of Strings you want to represent your note categories, and populate the spinner using an instance of `CategorySpinnerAdapter`
 
 &nbsp;
 ## ✨ Challenges
@@ -51,6 +51,52 @@ Update your `TextInputLayout`s to use the `Outlined` theme so they look a nicer.
 - [Populating a Dropdown Spinner](https://developer.android.com/guide/topics/ui/controls/spinner)
 - [TextInputLayout Documentation](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)
 - [MaterialDesign Text Fields Guidance](https://material.io/components/text-fields/android)
+
+&nbsp;
+## 💡 How to create the Spinner adapter?
+`ArrayAdapter` will enabled us to take a collection of items, `String` in this case, and turn that collection into `View`s that can then be used to populate our `Spinner`.  Because our `Spinner` is very simple in this case, we don't have to create a custom layout and can instead use a built-in layout of `android.R.layout.simple_spinner_dropdown_item`.
+
+```kotlin
+class CategorySpinnerAdapter(
+  context: Context, items: List<String>) :
+  ArrayAdapter<String>(context, android.R.layout.simple_spinner_dropdown_item
+  ) {
+  init {
+    addAll(items)
+  }
+}
+```
+
+&nbsp;
+## 💡 How to use TextInputLayout and EditText together?
+`TextInputLayout` is meant to wrap an `EditText`.  So, when using them, we want to declare first the `TextInputLayout` in our layout file, and then add an `EditText` as a child view.
+```xml
+<com.google.android.material.textfield.TextInputLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+      >
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:hint="Enter your note"
+        />
+  </com.google.android.material.textfield.TextInputLayout>
+```
+
+&nbsp;
+## 💡 How to define a dimension resource?
+First, you'll need to create an Android resource file within the `res/values` directory.  By convention, this file is typically named `dimens.xml`.  Within this file, we can define individual dimension resources and their values.
+```xml
+<resources>
+  <dimen name="spacing_1x">8dp</dimen>
+  <dimen name="spacing_2x">16dp</dimen>
+</resources> 
+```
 
 &nbsp;
 ## 💡 Setting Toolbar title
