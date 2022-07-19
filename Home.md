@@ -20,5 +20,5 @@ Welcome to the android-bootcamp wiki!
 * [Lab 18: Integrating a Web App into Your Application](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-18)
 * [Lab 19: Create a new Jetpack Compose app](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-19)
 * [Lab 20: UI Architecture with Jetpack Compose](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-20)
-* [Lab 21](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-21)
+* [Lab 21: Working with Permissions](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-21)
 * [Lab 22](https://github.com/goobar-dev/android-bootcamp/wiki/Lab-22)
