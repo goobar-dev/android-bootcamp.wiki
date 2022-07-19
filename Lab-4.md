@@ -2,7 +2,8 @@
 
 We're going to build a simple app to count "life points" for a game.
 
-## Objectives
+&nbsp;
+## 📝 Objectives
 1. Open your `Game Counter` project
 2. Add a `TextView` to display the target point total
 3. Add a `TextView` to display the user's current points
@@ -13,7 +14,8 @@ We're going to build a simple app to count "life points" for a game.
 7. When the target points total has been reached, display a Reset `Button`
 8. When the Reset `Button` is clicked, reset the user's points to 0 and hide the Reset `Button`
 
-## Challenges
+&nbsp;
+## ✨ Challenges
 ### From `Toasts` to `Snackbars`
 Replace the `Toast` with a `Snackbar`.  `Toasts` may not be seen if a user has disabled notifications for an app.
 `Snackbars` are a more reliable means of displaying transient feedback to a user.
@@ -28,8 +30,15 @@ Update the screen to support 2 users, and include which user won in the feedback
 ### Add additional functionality
 Add additional buttons such as +3 or -1
 
+&nbsp;
 # 🖥 Lab 4 Hints: Building a Game Counter App
 
+&nbsp;
+## 💡 Helpful Resources
+- [Toasts Overview](https://developer.android.com/guide/topics/ui/notifiers/toasts)
+- [Using Snackbars](https://developer.android.com/training/snackbar/showing#display)
+
+&nbsp;
 ## 💡 Referencing Views from code
 
 After we have added our views to our XML layout, we often want to work with those views from Kotlin or Java code.
@@ -53,6 +62,7 @@ We can access the root view using `binding.root` and pass it to `setContentView(
 
 We can use the binding class returned by `ActivityMainBinding.inflate(layoutInflater)` to reference our `TextView` by its id: `binding.scoreText`.
 
+&nbsp;
 ## 💡 Setting the display text in your TextView
 
 You can do this in 2 ways:
@@ -65,6 +75,7 @@ Use `android:text="your text here"`
 ### From Code
 Use `yourTextView.text="your text here"` or `binding.yourTextViewId="your text here"`.
 
+&nbsp;
 ## 💡 Is your `Toast` or `Snackbar` not showing?
 Make sure you call `.show()` after you've configured your `Toast` or `Snackbar`.
 
@@ -72,6 +83,7 @@ It should look something like:
 
 `Toast.makeText(this, "your message", Toast.LENGTH_SHORT).show()`
 
+&nbsp;
 ## 💡 How do I change the color of my TextView?
 You can use the `TextView.setTextColor()` method.  This method takes a color as an Int value.
 The best way to pass this color, is to call `Activity.getColor(color resource id)`
