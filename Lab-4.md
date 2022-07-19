@@ -1,17 +1,23 @@
 # 🖥 Lab 4: Building a Counter App
-
 We're going to build a simple app to count "life points" for a game.
 
 &nbsp;
 ## 📝 Objectives
 1. Open your `Game Counter` project
+
 2. Add a `TextView` to display the target point total
+
 3. Add a `TextView` to display the user's current points
     1. This should start at 0
+
 4. Add a +1 `Button` that the user can click to increment their score by 1
+
 5. Every time the +1 button is clicked, the users current points label should be updated
+
 6. When the target points total has been reached, display a feedback `Toast` to the user saying they won
+
 7. When the target points total has been reached, display a Reset `Button`
+
 8. When the Reset `Button` is clicked, reset the user's points to 0 and hide the Reset `Button`
 
 &nbsp;
