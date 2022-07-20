@@ -40,6 +40,7 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 11. Within `init{}` use `viewModelScope.launch{}` to create a new coroutine.
 
 12. Make a call to `delay(3000)` to simulate an async operation by suspending the coroutine for 3 seconds
+    1. The `delay()` function, is a suspending function coming from the coroutines library.  It suspends the coroutine for the specified period of time.  It's similar to `Thread.sleep()`.  However, `delay()` does not block the entire `Thread`; only the coroutine.
 
 13. After the `delay()` call, update the value of the `title` `StateFlow` to `Study Guide Fragment` using `title.update{ "Study Guide Fragment" }`
 
