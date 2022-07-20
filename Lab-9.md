@@ -17,27 +17,29 @@ Let’s make our app look a little better by leveraging the Android resource sys
 
 4. Update the `values-night` version of your app's theme with your custom colors
 
-6. Add the following values to both the Light and Dark Themes
+5. Add the following values to both the Light and Dark Themes
     1. `colorSurface`
     2. `backgroundColor`
 
-7. Update each fragment so its background color uses `?backgroundColor` and pulls from the Theme
+6. Update each fragment so its background color uses `?backgroundColor` and pulls from the Theme
     1. ex `android:background="?backgroundColor"`
 
-10. Download a custom png icon for the Twitter menu item in your `Toolbar`
+7. Download a custom png icon for the Twitter menu item in your `Toolbar`
     1. Can find icons here https://www.flaticon.com/
 
-11. Create a new set of icons from the downloaded Twitter image
+8. Create a new set of icons from the downloaded Twitter image
     1. Right-click on `res` directory, and select `New` -> `Image Asset`
     2. For "Icon Type`, select "Action Bar and Tab Icons"
     3. For "Asset Type" select "Image"
     4. Select the desired Twitter image in the "Path" field
     5. Name your icon `ic_twitter` and complete the creation process
+    6. Update our menu item in `main_toolbar.xml` to show the icon in the `Toolbar` if there's room by adding `app:showAsAction="ifRoom"`
 
-12. Replace all menu item strings with string resource values
+
+9. Replace all menu item strings with string resource values
     1. This requires replacing any hardcoded string in the menu file with string resources using `@string/<resource name>`
 
-13. Apply the following text Styles to the `TextViews` in `NoteDetailFragment`
+10. Apply the following text Styles to the `TextViews` in `NoteDetailFragment`
     1. `TextAppearance.MaterialComponents.Headline3`
     2. `TextAppearance.MaterialComponents.Headline4`
     3. `TextAppearance.MaterialComponents.Body1`
@@ -46,13 +48,13 @@ Let’s make our app look a little better by leveraging the Android resource sys
 ## ✨ Challenges
 
 ### Customize your app icon
-1. Create a custom app icon using the icon creation wizard.
-2. Redploy your app to observe the new icon in your launcher.
+1. Create a custom app icon using the "Image Asset" creation wizard using an "Icon Type" of launcher
+2. Re-deploy your app to observe the new icon in your launcher.
 
 ### Support landscape orientation
 Provide an alternative horizontal layout for `CreateNoteFragment` and/or `NoteDetailsFragment`.
 
-To do this, you'll need to create alternative layout resources for the `land` layout resource qualifier.
+To do this, you'll need to create alternative layout resources for the `land` layout resource qualifier.  Right-click `res`, go to `New` -> `Android Resource File` and choose a layout resource type, and add the `landscape` resource qualifier by selecting it, and clicking the `>>` icon to move it into the applied qualifiers list.
 
 ### Customize your app's typography
 Customize the typography of your app by setting custom text styles in your theme.
@@ -104,3 +106,6 @@ A few of the most common colors include
 &nbsp;
 ## 💡 How to get the backgroundColor property from the Theme?
 If you want to use the Theme's current `backgroundColor` property for you own `View`, say for example the background of a `Fragment` container, you can reference the property as `android:background="?backgroundColor"`
+
+&nbsp;
+## 
