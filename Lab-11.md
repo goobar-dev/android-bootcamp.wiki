@@ -42,8 +42,9 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
     3. A `LayoutManager` is in charge of determining how child views should be laid out within the `RecyclerView`.
     4. `LinearLayoutManager` will draw elements in a vertically scrolling list
 
-9. Within `MyNotesFragment`, create an instance of `MyNotesListAdapter` and store it as a class property named `notesAdapter`
-    1. ex `private val notesAdapter = MyNotesListAdapter()`
+9. Set an instance of `MyNotesListAdapter` to our `RecyclerView`
+    1. Within `MyNotesFragment`, create an instance of `MyNotesListAdapter` and store it as a class property named `notesAdapter`: ex `private val notesAdapter = MyNotesListAdapter()`
+    2. Set `notesAdapter` to the `RecyclerView` by adding `binding.notesList.adapter = notesAdapter` within `onCreateView()`
 
 10. Refactor `MyNotesViewModel.UiState.notes` to be a `List<Note>` rather than `List<String>`
 
