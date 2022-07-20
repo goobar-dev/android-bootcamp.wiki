@@ -21,6 +21,8 @@
     1. Create a resources file named `dimens.xml`
     2. Create a dimen named `spacing_1x` with a value of `8dp`
     3. Create a dimen named `spacing_2x` with a value of `16dp`
+    4. Use either (or both) these dimension resources to add margin to a view inside `fragment_create_note.xml`
+        1. ex `android:layout_marginEnd="@dimen/spacing_2x"`
 
 5. Setup basic note creation UI for `CreateNoteFragment`
     1. Add a `TextInputLayout` for collecting a note title from the user
