@@ -19,13 +19,22 @@ Let’s make our app look a little better by leveraging the Android resource sys
     2. `backgroundColor`
 
 7. Update each fragment so its background color uses `?backgroundColor` and pulls from the Theme
+    1. ex `android:background="?backgroundColor"`
 
-10. Import a custom png icon for the Twitter menu item in your `Toolbar`
+10. Download a custom png icon for the Twitter menu item in your `Toolbar`
     1. Can find icons here https://www.flaticon.com/
 
-11. Replace all menu item strings with string resource values
+11. Create a new set of icons from the downloaded Twitter image
+    1. Right-click on `res` directory, and select `New` -> `Image Asset`
+    2. For "Icon Type`, select "Action Bar and Tab Icons"
+    3. For "Asset Type" select "Image"
+    4. Select the desired Twitter image in the "Path" field
+    5. Name your icon `ic_twitter` and complete the creation process
 
-12. Apply the following text Styles to the `TextViews` in `NoteDetailFragment`
+12. Replace all menu item strings with string resource values
+    1. This requires replacing any hardcoded string in the menu file with string resources using `@string/<resource name>`
+
+13. Apply the following text Styles to the `TextViews` in `NoteDetailFragment`
     1. `TextAppearance.MaterialComponents.Headline3`
     2. `TextAppearance.MaterialComponents.Headline4`
     3. `TextAppearance.MaterialComponents.Body1`
