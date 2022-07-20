@@ -9,8 +9,8 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 2. Make `StudyGuideViewModel` extend `ViewModel`
     1. The `ViewModel` class will help us retain state across orientation changes and act as a layer of separation between our UI and Data application layers
 
-3. Create a property named `state` of type `MutableStateFlow<String>` and initialize it with a value of `"Study Guide"`
-    1. `val state: MutableStateFlow<String> = MutableStateFlow("Study Guide")`
+3. Create a property named `title` of type `MutableStateFlow<String>` and initialize it with a value of `"Study Guide"`
+    1. `val title: MutableStateFlow<String> = MutableStateFlow("Study Guide")`
     2. This property exposes an observable stream of data that we will then use to update our UI anytime the value changes
     3. This moves us further in the direction of an MVVM UI architecture
 
@@ -44,7 +44,7 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 12. Make a call to `delay(3000)` to simulate an async operation by suspending the coroutine for 3 seconds
     1. The `delay()` function, is a suspending function coming from the coroutines library.  It suspends the coroutine for the specified period of time.  It's similar to `Thread.sleep()`.  However, `delay()` does not block the entire `Thread`; only the coroutine.
 
-13. After the `delay()` call, update the value of the `title` `StateFlow` to `Study Guide Fragment` using `title.update{ "Study Guide Fragment" }`
+13. After the `delay()` call, update the value of the `title` `StateFlow` to `Study Guide Fragment` using `title.update { "Study Guide Fragment" }`
 
 14. Re-deploy the app and notice how the title `TextView`'s value changes automatically after the 3 second delay
 
@@ -55,16 +55,14 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
     2. `category: String`
     3. `content: String`
 
-17. In `StudyGuideViewModel`, create another `StateFlow` on type `Note` and initialize it to provide a note with some placeholder content
-
 18. In `StudyGuideViewModel`, create a data class `UiState` with the following properties
     1. `title: String`
     2. `notes: List<Note>`
 
-19. Remove the two existing `StateFlow` properties, and replace them with a single property of type `MutableStateFlow<UiState>`
-    1. Update the initial value to provide the initial title and an empty set of `Note`s
+19. Remove the existing `title` `StateFlow` property, and replace it with a single property named `state` of type `MutableStateFlow<UiState>`
+    1. Update the initial value to provide the initial `title` and an empty set of `Note`s.  (We will display notes in the next labs.)
     2. Refactor the updating of the title within `init` to `state.update { currentValue -> currentValue.copy(title = "Study Guide Fragment") }`
-    3. Update the `Flow` collection within `StudyGuideFragment` to bind the title properly
+    3. Update the `Flow` collection within `StudyGuideFragment` to bind the title from the `UiState`
 
 &nbsp;
 ## ✨ Challenges
