@@ -4,12 +4,15 @@ Let’s make our app look a little better by leveraging the Android resource sys
 &nbsp;
 ## 📝 Objectives
 1. Define new Color resources to customize your app theme
-    1. The actual color values don't matter much
+    1. Define these colors within `res/values/colors.xml`
+    2. The actual color values don't matter much
 
 2. Update the primary, and secondary colors of your app's theme using the newly created Color resources
-    1. Deploy your app to observe the updated theme
+    1. The theme should be defined within `themes.xml`
+    2. You likely will see 2 versions of `themes.xml`; one for light more and one for dark mode
+    3. Deploy your app to observe the updated theme
 
-3. Change your device to Dark Mode and redeploy your app
+3. If you can, change your device to Dark Mode and redeploy your app
     1. Notice that it likely doesn't look how you might expect
 
 4. Update the `values-night` version of your app's theme with your custom colors
