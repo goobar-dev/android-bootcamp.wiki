@@ -111,10 +111,11 @@ class NoteViewHolder(val binding: ItemNoteBinding) : RecyclerView.ViewHolder(bin
 
 &nbsp;
 ## 💡 How to create an instance of DiffUtil.ItemCallback<Note>?
+The idea behind this `ItemCallback` class is that it helps `ListAdapter` perform efficient diffing of items in the case where the contents of a `ListAdapter` are updated.  Rather than completely rebinding every element, it will attempt to determine the smallest number of elements that must be updated based on what is on the screen.
 ```kotlin
 object NoteDiffUtil : DiffUtil.ItemCallback<Note>() {
   override fun areItemsTheSame(oldItem: Note, newItem: Note): Boolean {
-    return oldItem == newItem
+    return oldItem == newItem // if your data class has a unique id, you should compare those ids here instead of the full object
   }
 
   override fun areContentsTheSame(oldItem: Note, newItem: Note): Boolean {
@@ -122,6 +123,7 @@ object NoteDiffUtil : DiffUtil.ItemCallback<Note>() {
   }
 }
 ```
+- [Further reading on ItemCallback](https://developer.android.com/reference/androidx/recyclerview/widget/DiffUtil.ItemCallback)
 
 &nbsp;
 ## 💡 How to create a RecyclerView.Adapter?
@@ -144,6 +146,7 @@ class MyNotesListAdapter(private val noteClickHandler: (Note) -> Unit) : ListAda
   }
 }
 ```
+- [Further reading on ListAdapter](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter)
 
 &nbsp;
 ## 💡 How to add a simple ripple animation when I select my list item?
