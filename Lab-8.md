@@ -45,13 +45,17 @@ Let's add state restoration and input validation to our app.
 
 &nbsp;
 ## 💡 How to create a TextChangeListener?
-`TextChangeListener` is an interface, so we are free to implement that interface however we wish.  Often, the easiest way is to create an unnamed, inline class as an object expression.
+The `addTextChangedListener` method expects an instance of the `TextWatcher` interface, so we are free to implement that interface however we wish.  Often, the easiest way is to create an unnamed, inline class as an object expression.
 ```kotlin
-yourEditText.addTextChangedListener(object : TextWatcherAdapter() {
-  override fun afterTextChanged(s: Editable) {
+yourEditText.addTextChangedListener(object : TextWatcher {
+  override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
+
+  override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
+
+  override fun afterTextChanged(value: Editable?) {
     // respond to text changes here
   }
-)
+})
 ```
 
 &nbsp;
