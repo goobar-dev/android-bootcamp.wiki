@@ -90,6 +90,26 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
 - [Type-safe arguments with Android Navigation component](https://developer.android.com/guide/navigation/navigation-pass-data#groovy)
 
 &nbsp;
+## 💡 How to create the RecyclerView.ViewHolder?
+`RecyclerView.ViewHolder` takes the view for a list item as its constructor parameter.
+How we provide that `View` is up to us.  In this example, we are using the root property from a `ViewBinding` class.  
+We could also choose to pass a raw view into our `ViewHolder` instead of a binding class, and cache view references ourselves using `findViewById()`.
+
+```kotlin
+class NoteViewHolder(val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
+
+  // this method is a convention, not a requirement
+  // it encapsulates the binding of new data to the view within the ViewHolder
+  // without this, we'd need to bind the data within RecyclerView.Adapter.onBindViewHolder()
+  fun bindNode(note: Note) {
+    binding.titleTextView.text = note.title
+    binding.categoryText.text = note.category
+    binding.contentText.text = note.content
+  }
+}
+```
+
+&nbsp;
 ## 💡 How to create an instance of DiffUtil.ItemCallback<Note>?
 ```kotlin
 object NoteDiffUtil : DiffUtil.ItemCallback<Note>() {
