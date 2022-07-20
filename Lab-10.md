@@ -9,7 +9,7 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
 2. Make `StudyGuideViewModel` extend `ViewModel`
     1. The `ViewModel` class will help us retain state across orientation changes and act as a layer of separation between our UI and Data application layers
 
-3. Create a property named `title` of type `MutableStateFlow<String>` and initialize it with a value of `"Study Guide"`
+3. Create a property named `state` of type `MutableStateFlow<String>` and initialize it with a value of `"Study Guide"`
     1. `val state: MutableStateFlow<String> = MutableStateFlow("Study Guide")`
     2. This property exposes an observable stream of data that we will then use to update our UI anytime the value changes
     3. This moves us further in the direction of an MVVM UI architecture
@@ -30,8 +30,10 @@ Use Android Jetpack apis to implement an MVVM UI architecture in our app.
     2. Coroutines can be thought of as "lightweight threads".  They are Kotlin's primary primitive for performing non-blocking operations.
     2. By launching our coroutine within `lifecycleScope`, it will ensure that our state collection is only active for as long as the `Fragment`
 
-8. Inside the `launch{}` call, call `repeateOnLifecycle(Lifecycle.State.STARTED) {}`
-    1. Within this call, we can setup the collection of our UI state, to ensure we only respond to UI changes while the `Fragment` is active on screen
+8. Inside the call to `launch{}`, call `repeateOnLifecycle(Lifecycle.State.STARTED) {}`
+    1. Within this call, we can setup the collection of our UI state to ensure we only respond to UI changes while the `Fragment` is active on screen
+    2. `repeatOnLifecycle()` will cancel and re-launch as the lifecycle moves in and out of the target state.
+    3. This helps ensure we are not trying to update the UI while the app is in the background
 
 9. Inside `repeatOnLifecycle{}` call `collect{}` on `viewModel.title` and update `binding.titleTextView` with the new title value
 
