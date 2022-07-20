@@ -149,6 +149,18 @@ class MyNotesListAdapter(private val noteClickHandler: (Note) -> Unit) : ListAda
 - [Further reading on ListAdapter](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter)
 
 &nbsp;
+## 💡 How to add the parcelize plugin?
+```groovy
+// app/build.gradle
+plugins {
+  id 'com.android.application'
+  id 'org.jetbrains.kotlin.android'
+  id 'kotlin-parcelize'
+  ...
+}
+```
+
+&nbsp;
 ## 💡 How to add a simple ripple animation when I select my list item?
 Try adding `android:foreground="?attr/selectableItemBackground"` to the root view of your list item layout
 
