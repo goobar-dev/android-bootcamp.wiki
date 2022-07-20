@@ -56,12 +56,13 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
 
 13. Re-deploy your app and observe the list of `Note`s
 
-10. Respond to list item selections by showing `NoteDetailFragment`
-    1. Pass a function to your `MyNotesListAdapter` to respond to list item clicks.  The function should take a `Note` as a parameter and return `Unit`
+14. Respond to list item selections by showing `NoteDetailFragment`
+    1. Add a function parameter to your `MyNotesListAdapter` to respond to list item clicks.  The function should take a `Note` as a parameter and return `Unit`
     2. In `MyNotesListAdapter,onBindViewHolder()` add a click listener to the item view by calling `setOnClickListener{}`
     3. Within the `View`'s click listener, call back into the click listener passed to the adapter
+    4. Update your adapter initialization within `MyNotesFragment` by passing `{}` - we will respond to clicks in the next steps
 
-11. Pass the selected `Note` to `NoteDetailFragment` when item is selected
+15. Pass the selected `Note` to `NoteDetailFragment` when item is selected
     1. Add `id 'kotlin-parcelize'` to the `plugins{}` block of `app/build.gradle`
     2. Update `Note` to implement `Parcelable` and add `@Parcelize` annotation to the class
     3. `Parcelable` is an Android-specific version of `Serializable` designed to be more efficient.  Making our `Note` `Parcelable` allows us to pass it in a `Bundle` and forward it as an `Argument` to a navigation destination.
@@ -69,7 +70,7 @@ Let’s update our app to display a hardcoded list of data in `MyNotesFragment`
     5. Rebuild the project to generate a navigation action class
     6. Within the click handler passed to `MyNotesAdapter` navigate to `NoteDetailsFragment` using `findNavController().navigate(MyNotesFragmentDirections.actionMyNotesFragmentToNoteDetailsFragment(note))`
 
-12. Display the displayed `Note` data in `NoteDetailsFragment`
+16. Display the displayed `Note` data in `NoteDetailsFragment`
     1. Within `NoteDetailsFragment`, we can access the passed arguments using `private val args: NoteDetailsFragmentArgs by navArgs()`
     2. We then will create a class named `NoteDetailsViewModelFactory` that takes the selected note as a constructor property and implements `ViewModelProvider.Factory`
     3. Add a constructor property named `note` to `NoteDetailsViewModel` with type `Note`
