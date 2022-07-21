@@ -55,7 +55,7 @@ We'll update our app to support the following:
     3. In `CreateNoteFragment`, call `viewModel.save()` when the save button is clicked
     
 3. Update `MyNotesFragment` and `MyNotesViewModel` to populate `MyNotesListAdapter` based on items saved to the database
-    1. Update `MyNotesViewModel` to take an instance of `NoteDao` as a parameter. You'll need to update `MyNotesViewModelFactory` to achieve this.
+    1. Update `MyNotesViewModel` to take an instance of `NoteDao` as a parameter. You'll need to create a class named `MyNotesViewModelFactory` to achieve this.  Use `CreateNotViewModelFactory` as an example.
     2. Refactor the implementation of the `state` property to instead use `noteDao.getAll().map { UiState(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), UiState()`
 
 3. Update `NoteDetailFragment` and `NoteDetailViewModel` to load `Note` data from the database based on a passed note id
@@ -154,6 +154,18 @@ class AndroidStudyGuideApplication : Application() {
     >
 
 </application>
+```
+
+&nbsp;
+## 💡 How to create `MyNotesViewModelFactory`?
+```kotlin
+class MyNotesViewModelFactory(
+  private val noteDao: NoteDao
+) : ViewModelProvider.Factory {
+  override fun <T : ViewModel> create(modelClass: Class<T>): T {
+    return MyNotesViewModel(noteDao) as T
+  }
+}
 ```
 
 &nbsp;
