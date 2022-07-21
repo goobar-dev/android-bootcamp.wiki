@@ -1,4 +1,4 @@
-# 🖥 Lab 14: Building a CRUD Working Using Room
+# 🖥 Lab 14: Building a CRUD Workflow Using Room
 Let's add support for creating, retrieving, updating, and deleting custom notes.  To support this, we'll leverage that Android Architecture Component library Room.
 * [Room](https://developer.android.com/training/data-storage/room) provides an abstraction layer over the underlying SQLite database supported by Android.
 * Room allows us to define database entity classes, and database interaction interfaces and generates the required SQLite database and interaction code.
