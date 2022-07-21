@@ -133,14 +133,27 @@ abstract class AppDatabase : RoomDatabase() {
 
 &nbsp;
 ## 💡 How do I create a lazy property for accessing `AppDatabase`?
+To make accessing a single common instance of our database easier, we will use a custom `Application` class to store an instance of the database as a property.  That property will be evaluated lazily; only being created the first time it's accessed.  To make accessing this custom application class easier, we create an extension method on the `Activity` type to get the current `Application` instance and cast it to an instance of `AndroidStudyGuideApplication`.
 ```kotlin
+fun Activity.studyGuideApplication(): AndroidStudyGuideApplication = application as AndroidStudyGuideApplication
+
 class AndroidStudyGuideApplication : Application() {
 
   val database: AppDatabase by lazy {
     Room.databaseBuilder(this, AppDatabase::class.java, "app-database").build()
   }
-
 }
+```
+
+&nbsp;
+## 💡 Setting our custom `Application` class in the manifest?
+```xml
+<application
+    ...
+     android:name=".AndroidStudyGuideApplication"
+    >
+
+</application>
 ```
 
 &nbsp;
