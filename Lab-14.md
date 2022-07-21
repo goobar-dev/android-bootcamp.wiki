@@ -3,6 +3,7 @@ Let's add support for creating, retrieving, updating, and deleting custom notes.
 * [Room](https://developer.android.com/training/data-storage/room) provides an abstraction layer over the underlying SQLite database supported by Android.
 * Room allows us to define database entity classes, and database interaction interfaces and generates the required SQLite database and interaction code.
 * Room supports querying for data using a number of apis including coroutines, `Flow`, `LiveData`, and RxJava.
+* We will be making use of a feature of the Navigation Component named Safe Args.  The Safe Args plugin generates type-safe navigation action classes for us that help ensure we pass the correct arguments to our navigation destinations.  Rather than passing a resource id to a `navigate()` call, we can pass an instance of a `Directions` class that enforces the arguments we need.
 
 &nbsp;
 ## 📝 Objectives 1 - Preparing the Database
@@ -54,12 +55,17 @@ We'll update our app to support the following:
     2. Add a method to `CreateNoteViewModel` named `fun save(title: String, categoryIndex: Int, content: String)` and implement using `NoteDao` to perform the save operation.
     3. In `CreateNoteFragment`, call `viewModel.save()` when the save button is clicked
     
-3. Update `MyNotesFragment` and `MyNotesViewModel` to populate `MyNotesListAdapter` based on items saved to the database
+2. Update `MyNotesFragment` and `MyNotesViewModel` to populate `MyNotesListAdapter` based on items saved to the database
     1. Update `MyNotesViewModel` to take an instance of `NoteDao` as a parameter. You'll need to create a class named `MyNotesViewModelFactory` to achieve this.  Use `CreateNotViewModelFactory` as an example.
     2. Remove the `title` property from `UiState`.  We will no longer need it.
     3. Refactor the implementation of the `state` property to instead use `noteDao.getAll().map { UiState(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), UiState()`
 
-3. Update `NoteDetailFragment` and `NoteDetailViewModel` to load `Note` data from the database based on a passed note id
+3. Update how we handle `Note` click handling
+    1. We need to pass the `id` of a selected `Note` when navigating to `NoteDetailsFragment`
+    2. Update the click handler we pass to `MyNotesListAdapter`
+    3. Rather than passing a resource id to our call to `findNavController.navigate()` we will use a Navigation Safe Args generated class named `MyNotesFragmentDirections` to create an instance of a navigation acton using `MyNotesFragmentDirections.actionMyNotesFragmentToNoteDetailsFragment(note.id)`
+
+4. Update `NoteDetailFragment` and `NoteDetailViewModel` to load `Note` data from the database based on a passed note id
     1. Update `NoteDetailViewModel` to take an `id` instead of a `Note`
     2. Update `NoteDetailViewModel` to take an instance of `NoteDao`
     3. In the `init{}` block of `NoteDetailViewModel`, launch a new coroutine on a background thread
@@ -178,6 +184,15 @@ val state: StateFlow<UiState> = noteDao
     .map { UiState(it) }
     .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), UiState()
   )
+```
+
+&nbsp;
+## 💡 How to pass `Note` `id` to `NoteDetailsFragment`
+Within `MyNotesFragment` we need to update the `MyNotesListAdpater` click handler.  This update makes use of Navigation Safe Args to use generated, type-safe navigation classes that help enforce we pass the correct navigation arguments to our destinations.
+```kotlin
+private val notesAdapter = MyNotesListAdapter() { note ->
+  findNavController().navigate(MyNotesFragmentDirections.actionMyNotesFragmentToNoteDetailsFragment(note.id))
+}
 ```
 
 &nbsp;
