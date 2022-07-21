@@ -44,6 +44,19 @@ Use Retrofit and Moshi to load JSON data from a network api.
 9. Within the `init{}` of `StudyGuideViewModel`, replace the current implementation with one that uses the new Retrofit service to load the topics
 
 &nbsp;
+## ✨ Challenges
+
+### Show a loading indicator while the study guide topics are loading
+1. You can add a new property to your `UiState` class to represent the loading state of the screen
+2. Make the loading property default to true
+3. In `StudyGuideFragment` update your layout, and code, to show an indeterminate progress bar (a progress bar that just spins indefinitely)
+    1. In `fragment_study_guide.xml` add `com.google.android.material.progressindicator.CircularProgressIndicator` after the `RecyclerView`
+    2. Constrain it to fit in the middle of the screen
+    3. Add `android:visibility="visible"`
+    4. Add `android:indeterminate="true"`
+    5. Add `app:indicatorColor="?colorPrimary"` and `app:trackColor="?colorSecondary"` to update the styling
+
+&nbsp;
 # 🖥 Lab 12 Hints: Fetch data from a network
 
 &nbsp;
