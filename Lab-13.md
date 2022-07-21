@@ -9,13 +9,16 @@ Let's save the last selected note category and default to that whenever the `Cre
 &nbsp;
 ## 📝 Objectives
 
-* When you check out the starter code, re-sync gradle
-* Once you re-sync Gradle, rebuild the project
-
-0. Integrate Proto DataStore into the project (already done in starter code. skip if using the start branch)
+0. Integrate Proto DataStore into the project. This should already be done if you're using the starter code.
     1. Apply the `com.google.protobuf` plugin to your project (see hints)
     2. Add the DataStore dependency to your project (see hints)
     3. Add `protobuf{}` config block `app/build.gradle` (see hints)
+
+Whether using the starter code, or setting up on your own, complete the following steps before moving on to instruction 1.
+* When you check out the starter code, re-sync gradle
+* Once you re-sync Gradle, rebuild the project
+
+****
     
 1. Add the Data Store dependency `implementation "androidx.datastore:datastore:1.0.0"` to `app/build.gradle`    
     
