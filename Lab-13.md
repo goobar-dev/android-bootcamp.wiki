@@ -62,7 +62,7 @@ Let's save the last selected note category and default to that whenever the `Cre
 
 &nbsp;
 ## 💡 How do I setup protobuf code generation to work with DataStore
-This bit isn't obvious from the documentation, and isn't part of the main focus of this workshop, so feel free to follow these setups at the start of this lab.
+This bit isn't obvious from the documentation, and isn't part of the main focus of this workshop, so feel free to follow these setups at the start of this lab.  If you're using the starter branch, this should already be done for you.
 
 First, you need to add the following plugin
 ```groovy
