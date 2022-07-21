@@ -9,6 +9,9 @@ Let's save the last selected note category and default to that whenever the `Cre
 &nbsp;
 ## 📝 Objectives
 
+** When you check out the starter code, re-sync gradle
+** Once you re-sync Gradle, rebuild the project
+
 0. Integrate Proto DataStore into the project (already done in starter code. skip if using the start branch)
     1. Apply the `com.google.protobuf` plugin to your project (see hints)
     2. Add the DataStore dependency to your project (see hints)
@@ -22,7 +25,7 @@ Let's save the last selected note category and default to that whenever the `Cre
 
 3. Prepare DataStore for interaction
     1. Create a new package named `datastore`
-    2. Create `DefaultCategorylSerializer` class that extends `Serializer<DefaultCategory>` (see hints)
+    2. Create `DefaultCategorySerializer` class that extends `Serializer<DefaultCategory>` (see hints)
     3. Create `defaultCategoryDataStore` extension property (see hints)
     4. This extension property is a convenience for getting access to the instance of Data Store.  In a production-ready app, this would likely be done through a dependency injection solution
 
