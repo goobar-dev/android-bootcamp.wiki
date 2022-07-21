@@ -63,7 +63,7 @@ We'll update our app to support the following:
     1. Update `NoteDetailViewModel` to take an `id` instead of a `Note`
     2. Update `NoteDetailViewModel` to take an instance of `NoteDao`
     3. In the `init{}` block of `NoteDetailViewModel`, launch a new coroutine on a background thread
-    4. Within the launched coroutine, call `noteDao.getNote(id)`
+    4. Within the launched coroutine, call `noteDao.get(id)`
     5. Update the `UiState` using the loaded `Note`
 
 &nbsp;
