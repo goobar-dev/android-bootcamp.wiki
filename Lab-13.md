@@ -9,8 +9,8 @@ Let's save the last selected note category and default to that whenever the `Cre
 &nbsp;
 ## 📝 Objectives
 
-** When you check out the starter code, re-sync gradle
-** Once you re-sync Gradle, rebuild the project
+* When you check out the starter code, re-sync gradle
+* Once you re-sync Gradle, rebuild the project
 
 0. Integrate Proto DataStore into the project (already done in starter code. skip if using the start branch)
     1. Apply the `com.google.protobuf` plugin to your project (see hints)
