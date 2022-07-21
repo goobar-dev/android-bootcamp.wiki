@@ -1,14 +1,20 @@
 # 🖥 Lab 13: Saving User Data Using DataStore
-Let's save the last selected note category and default to that whenever the `CreateNoteFragment` is displayed
+Let's save the last selected note category and default to that whenever the `CreateNoteFragment` is displayed.  To do this, we will work with another Android Architecture Component; Data Store.
+* [Data Store](https://developer.android.com/topic/libraries/architecture/datastore) is a library for storing key/value pairs, or typed objects locally on the device.
+* [Preferences Data Store](https://developer.android.com/topic/libraries/architecture/datastore#preferences-datastore-dependencies) is the version that works with key/value pairs and is an evolution of Android's [Shared Preferences](https://developer.android.com/training/data-storage/shared-preferences) apis.
+* [Proto Data Store](https://developer.android.com/topic/libraries/architecture/datastore#proto-datastore-dependencies) works with typed data using Google's Protobuf library.  It allows us to save/retreive complex typed objects rather than simple key/value data.
+* [Protocol Buffers](https://developers.google.com/protocol-buffers) are a platform-agnostic solution for serializing data.  They allow developers to define data models in a generic way, and then generate language-specific implementations of those for a number of supported languages including Kotlin.
+* As we work with Data Store, we'll once again use [Kotlin Flows](https://kotlinlang.org/docs/flow.html#flows) to observe changes in our saved values.  This allows us to build reactive flows that automatically respond to changes in the values we observe from Data Store.
 
-## Objectives
+&nbsp;
+## 📝 Objectives
 
-0. Integrate Proto DataStore into the project (already done in starter code)
+0. Integrate Proto DataStore into the project (already done in starter code. skip if using the start branch)
     1. Apply the `com.google.protobuf` plugin to your project (see hints)
     2. Add the DataStore dependency to your project (see hints)
     3. Add `protobuf{}` config block `app/build.gradle` (see hints)
     
-1. Add the Data Store dependency `implementation "androidx.datastore:datastore:1.0.0"`    
+1. Add the Data Store dependency `implementation "androidx.datastore:datastore:1.0.0"` to `app/build.gradle`    
     
 2. Define protobuf message to represent the default note category
     1. Create a protobuf file named `DefaultCategory.proto` file at `app/src/main/proto/DefaultCategory.proto`
@@ -18,16 +24,18 @@ Let's save the last selected note category and default to that whenever the `Cre
     1. Create a new package named `datastore`
     2. Create `DefaultCategorylSerializer` class that extends `Serializer<DefaultCategory>` (see hints)
     3. Create `defaultCategoryDataStore` extension property (see hints)
+    4. This extension property is a convenience for getting access to the instance of Data Store.  In a production-ready app, this would likely be done through a dependency injection solution
 
-
-4. Create a `DefaultCategoryRepository` inteface (see hints)
+4. Create a `DefaultCategoryRepository` interface (see hints)
     1. Should have a property named `defaultCategory` with type `Flow<DefaultCategory>`
     2. Should have a suspending function named `updateDefaultCategory` that takes a `String` parameter `category`.
+    3. This interface will serve as an abstraction around accessing our saved category.  This makes testing easier because we don't have a hard dependency on the DataStore-related code.  This also gives us the option to swap out the storage implementation for another solution if needed down the line.
 
 5. Create a class `DataStoreCategoryRepository` that implements `DefaultCategoryRepository` (see hints)
-    1. The class should have a single constructor parameter `private val context: () -> Context`
-    2. Implement `defaultCategory` using a computed property `get() = context().defaultCategoryDataStore.data`
-    3. Implement `updateDefaultCategory()` to use our extention property `defaultCategoryDataStore` to update the currently saved `DefaultCategory`
+    1. This will be the actual implementation that uses Data Store to save/retrieve values
+    2. The class should have a single constructor parameter `private val context: () -> Context`
+    3. Implement `defaultCategory` using a computed property `get() = context().defaultCategoryDataStore.data`
+    4. Implement `updateDefaultCategory()` to use our extention property `defaultCategoryDataStore` to update the currently saved `DefaultCategory`
 
 6. Pass an instance of `DefaultCategoryRepository` to `CreateNoteViewModel`
     1. Add a constructor property to `CreateNoteViewModel` of type `DefaultCategoryRepository`
@@ -38,18 +46,21 @@ Let's save the last selected note category and default to that whenever the `Cre
     1. Add a method `suspend fun saveSelectedCategory(selectedIndex: Int)` that calls `categoryRepository.updateDefaultCategory(CATEGORIES[selectedIndex])`
     2. Add a method `fun indexForCategory(category: String): Int = CATEGORIES.indexOf(category)`
 
-4. Update category spinner to respond to selection and to set default value
+8. Update category spinner to respond to selection and to set default value
     1. In `CreateNoteFragment.onCreateView()`, add a `OnItemSelectedListener` to your spinner
     4. In `onItemSelected` launch a coroutine and call `viewModel.saveSelectedCategory(position)`
     5. In `CreateNoteFragment.onViewCreated()` collect `cateogryRepository.defaultCategory` and call `binding.categorySpinner.setSelection(viewModel.indexForCategory(category.category))`
 
+&nbsp;
 # 🖥 Lab 13 Hints: Saving User Data Using DataStore
 
+&nbsp;
 ## 💡 Helpful Resources
 - [DataStore Getting Started Guide](https://developer.android.com/topic/libraries/architecture/datastore#prefs-vs-proto)
 - [What are Protocol Buffers?](https://developers.google.com/protocol-buffers)
 - [Protocol Buffer (proto3) Language Guide](https://developers.google.com/protocol-buffers/docs/proto3)
 
+&nbsp;
 ## 💡 How do I setup protobuf code generation to work with DataStore
 This bit isn't obvious from the documentation, and isn't part of the main focus of this workshop, so feel free to follow these setups at the start of this lab.
 
@@ -97,9 +108,11 @@ protobuf {
 }
 ```
 
+&nbsp;
 ## 💡 Which DataStore dependency do I need?
 For this lab, you should only need ` implementation "androidx.datastore:datastore:1.0.0"`
 
+&nbsp;
 ## 💡 What should DefaultCategory.proto look like?
 ```
 syntax = "proto3";
@@ -112,6 +125,7 @@ message DefaultCategory {
 }
 ```
 
+&nbsp;
 ## 💡 How do I implement DefaultCategorySerializer?
 You'll need to implement the `datastore.core.Serializer` interface with a type value of `DefaultCategory`.
 ```kotlin
@@ -130,6 +144,7 @@ object DefaultCategorySerializer : Serializer<DefaultCategory> {
 }
 ```
 
+&nbsp;
 ## 💡 How do I interact with my DataStore?
 A convenient way of interacting with a DataStore is to create an extension property on the `Context` or `Activity
 class.  This lets us interact with DataStore any time we have access to a `Context` or `Activity.
@@ -138,6 +153,7 @@ class.  This lets us interact with DataStore any time we have access to a `Conte
 val Context.defaultCategoryDataStore: DataStore<DefaultCategory> by dataStore(fileName = "notes.pb", serializer = DefaultCategorySerializer)
 ```
 
+&nbsp;
 ## 💡 How to implement DefaultCategoryRepository
 ```kotlin
 interface DefaultCategoryRepository {
@@ -159,6 +175,7 @@ class DataStoreCategoryRepository(private val context: () -> Context) : DefaultC
 }
 ```
 
+&nbsp;
 ## 💡 How do I respond to Spinner selection?
 `Spinners` are a form of `AdapterView` and therefore support setting a `OnItemSelectedListener` to be notified anytime a user selects an item
 
