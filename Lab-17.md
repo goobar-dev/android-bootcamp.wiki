@@ -2,7 +2,7 @@
 In this lab, we'll gain familiarity using Android's `Intent` system to perform various actions.  
 * We'll review an "explicit intent" to show the `TwitterActivity`
 * We'll use an "implicit intent" to send a tweet
-* We'll sue another implicit intent to select an image and save it as part of a `Note`
+* We'll use another implicit intent to select an image and save it as part of a `Note`
 
 &nbsp;
 ## 📝 Objectives
