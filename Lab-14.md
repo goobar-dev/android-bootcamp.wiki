@@ -56,7 +56,8 @@ We'll update our app to support the following:
     
 3. Update `MyNotesFragment` and `MyNotesViewModel` to populate `MyNotesListAdapter` based on items saved to the database
     1. Update `MyNotesViewModel` to take an instance of `NoteDao` as a parameter. You'll need to create a class named `MyNotesViewModelFactory` to achieve this.  Use `CreateNotViewModelFactory` as an example.
-    2. Refactor the implementation of the `state` property to instead use `noteDao.getAll().map { UiState(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), UiState()`
+    2. Remove the `title` property from `UiState`.  We will no longer need it.
+    3. Refactor the implementation of the `state` property to instead use `noteDao.getAll().map { UiState(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), UiState()`
 
 3. Update `NoteDetailFragment` and `NoteDetailViewModel` to load `Note` data from the database based on a passed note id
     1. Update `NoteDetailViewModel` to take an `id` instead of a `Note`
