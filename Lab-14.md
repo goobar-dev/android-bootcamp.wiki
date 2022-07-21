@@ -20,7 +20,7 @@ Let's add support for creating, retrieving, updating, and deleting custom notes.
     1. Annotate `NoteDao` with `@Dao`.  This will tell Room to generate the needed code.
     2. `@Query("SELECT * FROM note") fun getAll(): Flow<List<Note>>`
     3. `@Query("SELECT * FROM note where id=:noteId") suspend fun get(noteId: Int): Note`
-    4. ` @Insert suspend fun insert(note: Note)`
+    4. ` @Insert suspend fun save(note: Note)`
     5. `@Update(onConflict = OnConflictStrategy.REPLACE) suspend fun update(note: Note)`
     6. `@Delete suspend fun delete(note: Note)`
     7. Room will use these methods and their annotations to generate database access code
