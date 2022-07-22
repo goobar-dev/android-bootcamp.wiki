@@ -71,6 +71,22 @@ companion object {
 ```
 
 &nbsp;
+## 💡 How to implement `doWork()`?
+```kotlin
+override fun doWork(): Result {
+
+    // inputData is a property on [Worker]
+    // it provides the input data specified by the work request
+    val noteUploadConfig = parseInputData(inputData)
+
+    uploadFileData(applicationContext, noteUploadConfig.filename, noteUploadConfig.content)
+
+    // Indicate whether the work finished successfully with the Result
+    return Result.success()
+  }
+```
+
+&nbsp;
 ## 💡 How do I submit an upload request to GitHub?
 ```kotlin
 private fun uploadFileData(context: Context, filename: String, content: String) {
