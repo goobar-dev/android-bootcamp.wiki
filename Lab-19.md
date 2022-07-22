@@ -7,18 +7,21 @@ Start building out a simple Jetpack Compose application to list and display loca
 
 2. Deploy the new project
 
-3. Create a `MainScreen` composeable that displays a list of cards
-    1. The `MainScreen` function should use a `Scaffold` as it's first child composeable
-    2. The `Scaffold` should define a `topBar` using `SmallTopAppBar`
-    3. The `SmallTopAppBar` should have a title of `Compose Locations`
-    4. The `content` of the `Scaffold` should be a `LazyColum`
-    5. The `LazyColum` should display a list of cards
-    6. Each `Card` should represent a "location" and include a title `Text` composable with value `"Location $index"`
+3. Create a `MainScreen()` composable function that displays a list of cards
+    1. The `MainScreen` function should use a `Scaffold()` as it's first child composable
+    2. The `Scaffold` should define a `topBar` using the `SmallTopAppBar()` composable
+    3. The `SmallTopAppBar()` should have a title of `"Compose Location"s`
+    4. The `content` lambda of the `Scaffold` should contain a `LazyColumn()`
+    5. The `LazyColumn` should display a list of `Card()`
+    6. Each `Card` should represent a "location" and include a title `Text()` composable with value `"Location $index"`
 
-4. Create a composeable preview that displays `MainContent`
+4. Create a composable preview that displays `MainContent`
+    1. Create a new function named `Preview`
+    2. Annotate it with `@Composable`
+    3. Annotate it with `@Preview`
 
-5. Create a `MapScreen` composeable that displays a selected location
-    1. The `MapScreen` composeable should take a parameter `index: Int` and a parameter `onBackClick: () -> Unit`
+5. Create a `MapScreen` composable that displays a selected location
+    1. The `MapScreen` composable should take a parameter `index: Int` and a parameter `onBackClick: () -> Unit`
     2. It should include a `Scaffold`
     3. The `Scaffold` should have a `topBar` using `SmallTopAppBar`
     4. The `SmallTopAppBar` should define a back button using `navigationIcon` and `IconButton`
