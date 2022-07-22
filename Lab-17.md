@@ -104,12 +104,13 @@ private fun sendShareIntent() {
 There are a lot of different ways to accomplish this.
 Try the following
 ```kotlin
-fun selectImage(activity: Activity) {
-    val intent = Intent()
-    intent.type = "image/*"
-    intent.action = Intent.ACTION_GET_CONTENT
-    activity.startActivityForResult(Intent.createChooser(intent, "Select Picture"), CHOOSE_PHOTO_REQUEST)
-}
+private fun selectImage() {
+    val intent = Intent().apply {
+      type = "image/*"
+      action = Intent.ACTION_OPEN_DOCUMENT
+    }
+    startActivityForResult(Intent.createChooser(intent, "Select Picture"), REQUEST_CHOOSE_IMAGE)
+  }
 ```
 
 &nbsp;
